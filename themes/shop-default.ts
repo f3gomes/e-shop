@@ -80,5 +80,6 @@ export const shopDefault = {
   footer: {
     bg: "#334155",
     text: "#e2e8f0",
+    link: "#e2e8f0",
   },
 };

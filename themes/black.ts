@@ -1,84 +1,85 @@
 export const shopBlack = {
   body: {
-    bg: "#222",
-    drop: "#e2e8f0",
+    bg: "#0e0e10",
+    drop: "#000000",
     banner: {
       text: "#ffffff",
     },
   },
 
   text: {
-    title: "#fff",
-    default: "#ffffff",
-    sub: "#fff",
-    border: "#cbd5e1",
+    title: "#f5f3ee",
+    default: "#f5f3ee",
+    sub: "#b3afa6",
+    border: "#3a3a41",
   },
 
   header: {
-    bg: "#222",
-    text: "#1e293b",
+    bg: "#141417",
+    text: "#f5f3ee",
     icon: {
-      color: "#1e293b",
-      text: "#ffffff",
-      bg: "#CDA140",
+      color: "#f5f3ee",
+      text: "#17130a",
+      bg: "#d4a84b",
     },
   },
 
   nav: {
-    bg: "#222",
-    text: "#ffffff",
-    border: "#CDA140",
-    hover: "#d5af5d",
-    active: "#b2882e",
-    selected: "#CDA140",
+    bg: "#141417",
+    text: "#b3afa6",
+    border: "#d4a84b",
+    hover: "#e6c274",
+    active: "#b98d33",
+    selected: "#d4a84b",
   },
 
   menu: {
-    bg: "#222",
+    bg: "#1c1c20",
     item: {
-      hover: "#d5af5d",
-      border: "#94a3b8",
+      hover: "#2a2a30",
+      border: "#3a3a41",
     },
   },
 
   card: {
-    border: "#e2e8f0",
-    bg: "#222",
+    border: "#2a2a30",
+    bg: "#17171a",
     text: "",
-    selected: "#64748b",
+    selected: "#d4a84b",
   },
 
   btn: {
-    bg: "#CDA140",
-    border: "#CDA140",
-    hover: "#d5af5d",
-    active: "#b2882e",
-    text: "#ffffff",
+    bg: "#d4a84b",
+    border: "#d4a84b",
+    hover: "#e6c274",
+    active: "#b98d33",
+    text: "#17130a",
     outline: {
-      bg: "#ffffff",
-      border: "#CDA140",
-      text: "#334155",
+      bg: "#1c1c20",
+      border: "#d4a84b",
+      text: "#f5f3ee",
     },
   },
 
   tb: {
-    bg: "#94a3b8",
-    border: "#94a3b8",
+    bg: "#4a4a52",
+    border: "#4a4a52",
   },
 
   input: {
-    bg: "#222",
-    text: "#fff",
-    border: "#cbd5e1",
+    bg: "#1c1c20",
+    text: "#f5f3ee",
+    border: "#3a3a41",
     placeholder: "",
   },
 
   star: {
-    text: "#c5c5c5",
+    text: "#6b6860",
   },
 
   footer: {
-    bg: "#CDA140",
-    text: "#1e293b",
+    bg: "#141417",
+    text: "#b3afa6",
+    link: "#2a2a30",
   },
 };

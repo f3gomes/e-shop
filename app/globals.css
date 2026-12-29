@@ -2,14 +2,120 @@
 @tailwind components;
 @tailwind utilities;
 
-.MuiSelect-select {
-  @apply !text-shop-text-default;
+/* ---------- Base ---------- */
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+
+  ::selection {
+    @apply text-shop-btn-text;
+    background-color: theme("colors.shop.btn.bg");
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-shop-btn-bg;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.shop.text.border") transparent;
+  }
 }
 
-.MuiTablePagination-toolbar {
-  @apply !text-shop-text-default;
+/* ---------- Cards de produto ---------- */
+
+.bg-shop-card-bg:hover {
+  @apply border-shop-btn-border shadow-card;
 }
 
+.bg-shop-card-bg .aspect-square {
+  @apply rounded-md;
+}
+
+.bg-shop-card-bg .font-semibold {
+  @apply text-base text-shop-nav-selected;
+}
+
+/* ---------- Página de produto e carrinho ---------- */
+
+main img.object-contain {
+  @apply rounded-md;
+}
+
+.text-shop-text-sub h2 {
+  @apply font-semibold text-shop-text-title;
+}
+
+.text-shop-text-sub .text-lg {
+  @apply text-2xl font-semibold text-shop-nav-selected;
+}
+
+/* ---------- Painéis de formulário ---------- */
+
+.shadow-shop-footer-link {
+  @apply rounded-xl border shadow-card;
+  background-color: theme("colors.shop.card.bg");
+}
+
+/* "Adicionar Produto" usa -mt-16, que faria o painel cobrir o menu do admin */
+main .-mt-16 {
+  margin-top: -1.5rem;
+}
+
+/* ---------- Navegação ---------- */
+
+.overflow-x-auto {
+  scrollbar-width: none;
+}
+
+/* ---------- Botões e campos ---------- */
+
+.bg-shop-btn-bg,
+.\!bg-shop-btn-bg {
+  color: theme("colors.shop.btn.text") !important;
+}
+
+button.bg-shop-btn-outline-bg:not(:disabled):hover {
+  @apply bg-shop-menu-item-hover;
+}
+
+input.bg-shop-input-bg:focus,
+textarea.bg-shop-input-bg:focus {
+  @apply ring-2 ring-shop-btn-bg/30;
+}
+
+input.border-shop-input-border:focus,
+textarea.border-shop-text-border:focus {
+  @apply border-shop-btn-border;
+}
+
+/* ---------- Rodapé ---------- */
+
+footer.bg-shop-footer-bg {
+  @apply border-t;
+}
+
+footer.bg-shop-footer-bg h3 {
+  @apply text-shop-text-title;
+}
+
+footer.bg-shop-footer-bg a {
+  @apply transition-colors duration-200 hover:text-shop-nav-hover;
+}
+
+/* ---------- MUI ---------- */
+
+.MuiSelect-select,
+.MuiTablePagination-toolbar,
 .MuiSvgIcon-fontSizeMedium {
   @apply !text-shop-text-default;
 }
@@ -20,4 +126,72 @@
 
 .css-1t8l2tu-MuiInputBase-input-MuiOutlinedInput-input {
   @apply !text-black;
+}
+
+/* Select do carrinho; o modal de edição tem fundo claro e fica de fora */
+main .MuiOutlinedInput-root {
+  @apply !rounded-md;
+  background-color: theme("colors.shop.input.bg");
+}
+
+main .MuiOutlinedInput-notchedOutline {
+  @apply !border-shop-input-border;
+}
+
+main .Mui-focused .MuiOutlinedInput-notchedOutline {
+  @apply !border-shop-btn-border;
+}
+
+main .MuiInputBase-root,
+.MuiMenu-paper .MuiMenuItem-root {
+  font-family: inherit !important;
+}
+
+.MuiMenu-paper {
+  @apply !rounded-md border !bg-shop-menu-bg !text-shop-text-default;
+}
+
+.MuiMenu-paper .MuiMenuItem-root:hover {
+  @apply !bg-shop-menu-item-hover;
+}
+
+.MuiMenu-paper .MuiMenuItem-root.Mui-selected {
+  @apply !bg-shop-btn-bg/20;
+}
+
+.MuiDialog-paper,
+.MuiBox-root.bg-slate-300 {
+  @apply !rounded-xl;
+}
+
+.MuiLinearProgress-root {
+  @apply !rounded-full !bg-shop-card-border;
+}
+
+.MuiLinearProgress-bar {
+  @apply !rounded-full;
+  background-color: theme("colors.shop.btn.bg") !important;
+}
+
+.MuiDataGrid-root {
+  @apply !rounded-xl !border-shop-card-border;
+  background-color: theme("colors.shop.card.bg") !important;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnHeaders,
+.MuiDataGrid-root .MuiDataGrid-cell,
+.MuiDataGrid-root .MuiDataGrid-footerContainer {
+  @apply !border-shop-card-border;
+}
+
+.MuiDataGrid-root .MuiDataGrid-row:hover {
+  @apply !bg-shop-menu-item-hover;
+}
+
+.MuiDataGrid-root .MuiSvgIcon-root {
+  @apply !bg-transparent;
+}
+
+.MuiDataGrid-root .MuiDataGrid-columnSeparator .MuiSvgIcon-root {
+  @apply !text-shop-card-border;
 }
