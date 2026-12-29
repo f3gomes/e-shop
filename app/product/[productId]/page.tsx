@@ -12,8 +12,8 @@ interface IParams {
   productId?: string;
 }
 
-export default async function Product({ params }: { params: IParams }) {
-  const product = await getProductById(params);
+export default async function Product({ params }: { params: Promise<IParams> }) {
+  const product = await getProductById(await params);
   const user = await getCurrentUser();
 
   if (!product) {

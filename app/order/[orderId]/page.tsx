@@ -9,8 +9,8 @@ interface IParams {
   orderId?: string;
 }
 
-export default async function Order({ params }: { params: IParams }) {
-  const order = await getOrderById(params);
+export default async function Order({ params }: { params: Promise<IParams> }) {
+  const order = await getOrderById(await params);
 
   if (!order) {
     return <NullData title="Sem pedidos" />;

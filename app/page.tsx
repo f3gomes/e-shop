@@ -7,11 +7,11 @@ import { NullData } from "@/components/NullData";
 import { ProductList } from "@/components/ProductList";
 
 interface HomeProps {
-  searchParams: IProductParams;
+  searchParams: Promise<IProductParams>;
 }
 
 export default async function Home({ searchParams }: HomeProps) {
-  const products = await getProducts(searchParams);
+  const products = await getProducts(await searchParams);
 
   if (products.length === 0) {
     return <NullData title="Nenhum produto encontrado" />;

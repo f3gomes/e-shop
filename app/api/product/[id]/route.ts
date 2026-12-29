@@ -4,8 +4,9 @@ import prisma from "@/libs/prismadb";
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   const currentUser = await getCurrentUser();
 
   if (!currentUser) return NextResponse.error();
@@ -15,7 +16,7 @@ export async function DELETE(
   }
 
   const orderWithProduct = await prisma.order.findFirst({
-    where: { products: { some: { id: params.id } } },
+    where: { products: { some: { id } } },
   });
 
   if (orderWithProduct) {
@@ -24,7 +25,7 @@ export async function DELETE(
 
   const product = await prisma.product.delete({
     where: {
-      id: params.id,
+      id,
     },
   });
 

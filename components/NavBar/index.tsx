@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { cn } from "@/utils/merge";
 import { Redressed } from "next/font/google";
@@ -49,7 +50,9 @@ export async function NavBar() {
         </Container>
       </div>
 
-      <NavCategories />
+      <Suspense fallback={null}>
+        <NavCategories />
+      </Suspense>
     </div>
   );
 }
